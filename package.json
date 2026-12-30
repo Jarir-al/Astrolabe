@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deps:graph": "madge --extensions ts,tsx --ts-config tsconfig.json --image dependencies.svg src",
+    "deps:check": "madge --extensions ts,tsx --ts-config tsconfig.json --circular src",
+    "deps:orphans": "madge --extensions ts,tsx --ts-config tsconfig.json --orphans src"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
@@ -28,6 +31,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
+    "madge": "^8.0.0",
     "prisma": "6.19.3",
     "shadcn": "^4.22.0",
     "tailwindcss": "^4",
