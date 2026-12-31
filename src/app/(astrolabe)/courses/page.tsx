@@ -623,20 +623,12 @@ export default function CoursesPage() {
             visibleCourses.map((course) => {
               const mapped = mapPrismaCourseToDrawer(course);
               return (
-                <div
+                <CourseCard
                   key={course.id}
-                  onClick={() => {
-                    setSelectedCourse(course);
-                    setIsDrawerOpen(true);
-                  }}
-                  className="cursor-pointer"
-                >
-                  <CourseCard
-                    {...mapped}
-                    currentGrade={mapped.currentGrade ?? 94}
-                    onDeleteCourse={() => deleteCourse(course.id)}
-                  />
-                </div>
+                  {...mapped}
+                  currentGrade={mapped.currentGrade ?? 94}
+                  onDeleteCourse={() => deleteCourse(course.id)}
+                />
               );
             })
           ) : (

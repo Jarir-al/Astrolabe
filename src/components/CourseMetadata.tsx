@@ -931,7 +931,10 @@ export function CourseMetadata({
 
   if (mode === "inline") {
     return (
-      <div className="overflow-hidden rounded-xl border border-border shadow-sm">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="overflow-hidden rounded-xl border border-border shadow-sm"
+      >
         {metadataBody}
       </div>
     );
@@ -940,8 +943,12 @@ export function CourseMetadata({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40" />
+        <DialogPrimitive.Overlay
+          onClick={(e) => e.stopPropagation()}
+          className="fixed inset-0 z-50 bg-black/40"
+        />
         <DialogPrimitive.Content
+          onClick={(e) => e.stopPropagation()}
           aria-label={`${title} Course Metadata and Grading Settings`}
           className="fixed left-1/2 top-1/2 z-50 w-[95vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border border-border bg-card shadow-xl outline-none"
         >

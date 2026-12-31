@@ -37,6 +37,7 @@ import {
   formatDateBadge,
 } from "@/lib/course-types";
 import { useCoursePersistence } from "@/hooks/use-course-persistence";
+import CourseMetadata from "./CourseMetadata";
 
 export type {
   GradeCategory,
@@ -92,6 +93,7 @@ export function CourseDetailsDrawer({
     kind: "Exam" as "Exam" | "Project",
   });
   const [addedStudyExamId, setAddedStudyExamId] = useState<string | null>(null);
+  const [internalMetadataOpen, setInternalMetadataOpen] = useState(false);
 
   const currentGrade = course.currentGrade ?? 94;
   const gradeScale = course.gradeScale?.length
@@ -238,8 +240,16 @@ export function CourseDetailsDrawer({
     <SheetPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <SheetPrimitive.Portal>
         <SheetPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40" />
+        <SheetPrimitive.Overlay
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenChange(false);
+          }}
+          className="fixed inset-0 z-50 bg-black/40"
+        />
 
         <SheetPrimitive.Content
+          onClick={(e) => e.stopPropagation()}
           aria-label={`${course.title} Upcoming Exams and Projects Drawer`}
           onEscapeKeyDown={() => onOpenChange(false)}
           onPointerDownOutside={() => onOpenChange(false)}
@@ -297,24 +307,26 @@ export function CourseDetailsDrawer({
               </SheetPrimitive.Description>
             </div>
 
-            {onOpenMetadata && (
-              <div className="mt-3.5 pt-3 border-t border-border flex items-center justify-between">
-                <span className="text-[11px] text-muted-foreground">
-                  Need to adjust syllabus weights or grade cutoffs?
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenChange(false);
+            <div className="mt-3.5 pt-3 border-t border-border flex items-center justify-between">
+              <span className="text-[11px] text-muted-foreground">
+                Need to adjust syllabus weights or grade cutoffs?
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenChange(false);
+                  if (onOpenMetadata) {
                     onOpenMetadata();
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
-                >
-                  <SlidersHorizontal className="h-3 w-3" />
-                  Course Metadata &amp; Weights
-                </button>
-              </div>
-            )}
+                  } else {
+                    setInternalMetadataOpen(true);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
+              >
+                <SlidersHorizontal className="h-3 w-3" />
+                Course Metadata &amp; Weights
+              </button>
+            </div>
           </div>
 
           {/* Body */}
@@ -615,6 +627,14 @@ export function CourseDetailsDrawer({
           </div>
         </SheetPrimitive.Content>
       </SheetPrimitive.Portal>
+      {!onOpenMetadata && (
+        <CourseMetadata
+          open={internalMetadataOpen}
+          onOpenChange={setInternalMetadataOpen}
+          course={buildPayload()}
+          onSave={onSave}
+        />
+      )}
     </SheetPrimitive.Root>
   );
 }
