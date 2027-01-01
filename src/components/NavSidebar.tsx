@@ -1,4 +1,5 @@
 import React from "react";
+import SignOutButton from "@/components/auth/SignOutButton";
 import {
   LayoutDashboard,
   GraduationCap,
@@ -15,6 +16,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 
 const items = [
@@ -49,6 +51,10 @@ export function NavSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
+      <SidebarFooter>
+        <SignOutButton/>
+      </SidebarFooter>
     </Sidebar>
   );
 }
