@@ -12,7 +12,9 @@
     "deps:orphans": "madge --extensions ts,tsx --ts-config tsconfig.json --orphans src"
   },
   "dependencies": {
+    "@better-auth/prisma-adapter": "^1.7.32",
     "@prisma/client": "^6.19.3",
+    "better-auth": "^1.7.32",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
